@@ -1,25 +1,16 @@
-:root {
-  --fondo-oscuro: #1c478a;
-  --fondo-tarjeta: #ffffff;
-  --texto-principal: #1e293b;
-  --texto-suave: #64748b;
-  --primario: #1d4ed8;
-  --primario-hover: #1e40af;
-  --secundario: #475569;
-  --peligro: #dc2626;
-  --borde: #cbd5e1;
-}
-
+/* ==========================================================================
+   1. ESTILOS GENERALES Y RESETS
+   ========================================================================== */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--fondo-oscuro);
-  color: var(--texto-principal);
+  background-color: #f4f7f6;
+  color: #333;
   min-height: 100vh;
 }
 
@@ -27,434 +18,485 @@ body {
   display: none !important;
 }
 
-/* LOGIN */
-.login-container {
-  min-height: 100vh;
+/* ==========================================================================
+   2. PANTALLA DE AUTENTICACIÓN
+   ========================================================================== */
+.contenedor-login {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
   padding: 20px;
-  background-color: #1c478a;
 }
 
-.login-card {
-  background-color: #ffffff;
+.tarjeta-login {
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
   width: 100%;
   max-width: 440px;
-  padding: 28px 30px;
-  border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
-.login-encabezado {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.tarjeta-login h2 {
+  margin-bottom: 6px;
+  color: #1e3c72;
+  text-align: center;
+}
+
+.tarjeta-login .subtitulo {
+  font-size: 13px;
+  color: #666;
+  text-align: center;
   margin-bottom: 20px;
 }
 
-.login-escudo {
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.login-titulos h1 {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #1e293b;
-  text-align: left;
-  margin: 0 0 3px 0;
-}
-
-.login-titulos .subtitulo {
-  font-size: 0.85rem;
-  color: #64748b;
-  text-align: left;
-  margin: 0;
-}
-
-.login-card .campo {
+.grupo-input {
   margin-bottom: 14px;
 }
 
-.login-card .campo label {
-  font-size: 0.85rem;
+.grupo-input label {
+  display: block;
+  margin-bottom: 5px;
   font-weight: 600;
-  color: #334155;
+  font-size: 13px;
 }
 
-.login-card .campo input {
+.grupo-input input {
   width: 100%;
-  padding: 9px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 5px;
-  font-size: 0.92rem;
-  color: #1e293b;
-  background-color: #ffffff;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
 }
 
-.btn-login-azul {
+.btn-login {
   width: 100%;
-  padding: 10px 14px;
-  margin-top: 4px;
-  background-color: #1c478a;
-  color: #ffffff;
-  font-size: 0.92rem;
-  font-weight: 600;
+  padding: 12px;
+  background-color: #1e3c72;
+  color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
   cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 5px;
 }
 
-.btn-login-azul:hover {
-  background-color: #15376b;
+.btn-login:hover {
+  background-color: #2a5298;
 }
 
-.login-pie-enlaces {
-  margin-top: 16px;
+.enlaces-auth {
+  margin-top: 15px;
   text-align: center;
-  font-size: 0.8rem;
-  color: #64748b;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+  font-size: 13px;
 }
 
-.login-pie-enlaces a {
-  color: #1e293b;
-  font-weight: 600;
+.enlaces-auth a {
+  color: #1e3c72;
   text-decoration: none;
+  font-weight: bold;
 }
 
-.login-pie-enlaces a:hover {
+.enlaces-auth a:hover {
   text-decoration: underline;
 }
 
-/* SISTEMA PRINCIPAL */
-.sistema-container {
-  max-width: 1150px;
-  margin: 0 auto;
-  padding: 20px;
+.mensaje-error {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: bold;
 }
 
+.mensaje-exito {
+  color: #27ae60;
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   3. SISTEMA PRINCIPAL Y CABECERA
+   ========================================================================== */
 .barra-superior {
-  background: var(--fondo-tarjeta);
-  padding: 16px 20px;
-  border-radius: 10px;
+  background-color: #1e3c72;
+  color: white;
+  padding: 15px 30px;
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
 }
 
-.marca-sistema h2 {
-  font-size: 1.25rem;
+.subtitulo-header {
+  font-size: 13px;
+  color: #d1d8e0;
+  margin-top: 4px;
 }
 
-.marca-sistema span {
-  font-size: 0.88rem;
-  color: var(--texto-suave);
-}
-
-.acciones-barra {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.panel.tarjeta {
-  background: var(--fondo-tarjeta);
-  padding: 20px;
-  border-radius: 10px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-}
-
-.panel h3 {
-  margin-bottom: 14px;
-  font-size: 1.1rem;
-}
-
-/* FORMULARIOS */
-.grid-formulario {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 14px;
-}
-
-.campo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-
-.campo label {
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.campo input,
-.campo select,
-.filtros input,
-.filtros select {
-  padding: 10px 12px;
-  border: 1px solid var(--borde);
-  border-radius: 8px;
-  font-size: 0.95rem;
-  background: #fff;
-  color: var(--texto-principal);
-}
-
-.acciones-form {
+.acciones-header {
   display: flex;
   gap: 10px;
-  margin-top: 6px;
-}
-
-/* BOTONES */
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 8px;
-  padding: 9px 14px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/*Esta es la parte de los botones de acciones de cada estudiante
-  para eliminar, editar el nombre, apellido, cedula, seccion
-  y sexo de cada estudiante en donde dice acciones*/
-
-.btn-primario {
-  background: var(--primario);
-  color: #fff;
-}
-
-.btn-primario:hover {
-  background: var(--primario-hover);
 }
 
 .btn-secundario {
-  background: var(--secundario);
-  color: #fff;
+  background-color: #f39c12;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.btn-peligro {
-  background: var(--peligro);
-  color: #fff;
+.btn-logout {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-/* TABLA */
-.encabezado-tabla {
+.tarjeta-sistema {
+  background: white;
+  margin: 20px 30px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   4. CONTROL DE ESTUDIO (PANEL ADMINISTRATIVO)
+   ========================================================================== */
+#panel-control-estudio {
+  border-left: 6px solid #f1c40f;
+  background: #fffdf5;
+}
+
+.encabezado-ce {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
-.filtros {
+.badge-admin {
+  background-color: #f1c40f;
+  color: #7f6000;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.grid-ce {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.bloque-ce {
+  background: #ffffff;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+}
+
+.bloque-ce h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: #1e3c72;
+}
+
+.tabla-scroll {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.tabla-mini {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.tabla-mini th, .tabla-mini td {
+  border: 1px solid #ddd;
+  padding: 6px;
+  text-align: left;
+}
+
+.tabla-mini th {
+  background-color: #f5f5f5;
+}
+
+.btn-aprobar {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.btn-rechazar {
+  background-color: #c0392b;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+/* ==========================================================================
+   5. MÓDULOS DE REGISTRO Y TABLA DE ASISTENCIA
+   ========================================================================== */
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.btn-agregar-estudiante {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.contenedor-acciones-extra {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
 }
 
-.tabla-responsive {
+.btn-accion {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-pasar { background-color: #8e44ad; }
+.btn-cambiar { background-color: #d35400; }
+
+.contenedor-buscador {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f9f9f9;
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.lbl-buscar {
+  font-weight: bold;
+  font-size: 14px;
+  color: #1e3c72;
+}
+
+#input-buscar {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.encabezado-tabla {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.btn-imprimir {
+  background-color: #2980b9;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.contenedor-tabla {
+  width: 100%;
   overflow-x: auto;
 }
 
-table {
+.tabla-asistencia {
   width: 100%;
   border-collapse: collapse;
 }
 
-th,
-td {
-  padding: 10px 12px;
-  border-bottom: 1px solid #e2e8f0;
-  text-align: left;
-  font-size: 0.92rem;
+.tabla-asistencia th, .tabla-asistencia td {
+  border: 1px solid #ddd;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 13px;
 }
 
-th {
-  background: #f8fafc;
-  font-weight: 700;
+.tabla-asistencia th {
+  background-color: #f2f2f2;
+  white-space: nowrap;
 }
 
-/* SECCIONES Y BADGES */
-.seccion-badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.seccion-color-0 { background-color: #2563eb; }
-.seccion-color-1 { background-color: #0d9488; }
-.seccion-color-2 { background-color: #d97706; }
-.seccion-color-3 { background-color: #7c3aed; }
-.seccion-color-4 { background-color: #db2777; }
-.seccion-color-5 { background-color: #4f46e5; }
-
-/* CASILLAS DE ASISTENCIA */
-.cabecera-asistencia {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.leyenda-colores {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 16px;
-  font-size: 0.86rem;
-  color: var(--texto-principal);
-}
-
-.item-leyenda {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.muestra-color {
-  width: 14px;
-  height: 14px;
+.input-cedula-edit {
+  width: 120px;
+  padding: 4px;
+  border: 1px solid #3498db;
   border-radius: 4px;
-  border: 1px solid #cbd5e1;
+  text-align: center;
 }
 
-.muestra-verde { background-color: #16a34a; border-color: #15803d; }
-.muestra-rojo { background-color: #dc2626; border-color: #b91c1c; }
-.muestra-morado { background-color: #7e22ce; border-color: #6b21a8; }
-.muestra-blanco { background-color: #ffffff; border-color: #cbd5e1; }
-
-.casillas-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-  gap: 8px;
-}
-
-.casilla-dia {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 4px;
-  border: 2px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
+.btn-eliminar {
+  background-color: #c0392b;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
   cursor: pointer;
-  background-color: #ffffff;
-  color: #1e293b;
-  user-select: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  font-size: 12px;
 }
 
-/* HOVER Y CLIC EN CASILLAS DE ASISTENCIA */
-.casilla-dia:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(15, 32, 61, 0.18);
-  border-color: #1d4ed8;
+.sin-resultados {
+  font-weight: bold;
+  color: #c0392b;
+  padding: 15px !important;
 }
 
-.casilla-dia:active {
-  transform: scale(0.96);
-  box-shadow: 0 2px 5px rgba(15, 32, 61, 0.22);
-}
+/* ==========================================================================
+   6. IMPRESIÓN Y RESPONSIVE
+   ========================================================================== */
 
-.casilla-dia.estado-verde:hover {
-  background-color: #15803d !important;
-  border-color: #14532d !important;
-  color: #ffffff !important;
-}
-
-.casilla-dia.estado-rojo:hover {
-  background-color: #b91c1c !important;
-  border-color: #7f1d1d !important;
-  color: #ffffff !important;
-}
-
-.casilla-dia.estado-morado:hover {
-  background-color: #6b21a8 !important;
-  border-color: #581c87 !important;
-  color: #ffffff !important;
-}
-
-.casilla-dia:not([class*="estado-"]):hover {
-  background-color: #eff6ff;
-  border-color: #1d4ed8;
-  color: #1e3a8a;
-}
-
-/* IMPRESIÓN */
-@media print {
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+   @media print {
+  @page { 
+    size: A4 landscape; 
+    margin: 0.5cm; 
   }
-
-  .no-print,
-  #login-container,
-  #form-cambiar-password,
-  #form-agregar-estudiante,
-  #panel-editar-estudiante {
+  
+  /* Ocultar elementos de la interfaz que no deben ir en la hoja impresa */
+  .barra-superior, 
+  #panel-control-estudio, 
+  #pantalla-registro, 
+  .btn-imprimir, 
+  .col-acciones, 
+  .btn-eliminar, 
+  .contenedor-buscador, 
+  .selector-asistencia-container {
     display: none !important;
   }
-
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
+  
+  body { 
+    background: white !important; 
+  }
+  
+  .tarjeta-sistema { 
+    box-shadow: none !important; 
+    margin: 0 !important; 
+    padding: 0 !important; 
   }
 
-  .sistema-container {
-    max-width: 100%;
-    padding: 0;
+  .tabla-asistencia th, 
+  .tabla-asistencia td { 
+    border: 1px solid #000 !important; 
+    font-size: 7pt !important; 
   }
 
-  .panel.tarjeta {
-    box-shadow: none;
-    border: 1px solid #cbd5e1;
-    break-inside: avoid;
+  .celda-asistencia {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;         
   }
 
-  .casillas-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
+  .asistencia-verde {
+    background-color: #27ae60 !important;
   }
 
-  .casilla-dia.estado-verde {
-    background-color: #16a34a !important;
-    color: #ffffff !important;
+  .asistencia-rojo {
+    background-color: #c0392b !important;
   }
 
-  .casilla-dia.estado-rojo {
-    background-color: #dc2626 !important;
-    color: #ffffff !important;
+  .asistencia-morado {
+    background-color: #8e44ad !important;
   }
+}
 
-  .casilla-dia.estado-morado {
-    background-color: #7e22ce !important;
-    color: #ffffff !important;
-  }
+/* ==========================================================================
+   7. SELECTOR Y CELDAS DE ASISTENCIA INTERACTIVAS
+   ========================================================================== */
+.selector-asistencia-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #fff;
+  padding: 12px 20px;
+  border-radius: 6px;
+  border: 1px solid #dcdde1;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.selector-asistencia-container label {
+  font-weight: bold;
+  color: #1e3c72;
+}
+
+.selector-asistencia-container select {
+  padding: 8px 12px;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 14px;
+  outline: none;
+}
+
+.celda-asistencia {
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  transition: background-color 0.2s, transform 0.1s;
+  user-select: none;
+}
+
+.celda-asistencia:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+/* Colores de asistencia solicitados */
+.asistencia-vacio {
+  background-color: #ffffff;
+}
+
+.asistencia-verde {
+  background-color: #27ae60 !important; /* Asistente */
+}
+
+.asistencia-rojo {
+  background-color: #c0392b !important; /* Inasistente */
+}
+
+.asistencia-morado {
+  background-color: #8e44ad !important; /* Ausente (Justificado/Permiso) */
 }
